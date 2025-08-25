@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hizmetlerimiz | Demir &amp; Yılmaz Hukuk Bürosu | Ankara</title>
+<!-- Fontlar -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- İkon Kütüphaneleri -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+<!-- CSS Kütüphaneleri -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" rel="stylesheet"/>
+<style>
+    /* TEMEL STİL (Ana sayfadan kopyalandı) */
+    :root {
+        --primary: #1a365d;
+        --secondary: #c9ab63;
+        --accent: #2d3748;
+        --light: #f8f9fa;
+        --dark: #2d3748;
+        --text: #4a5568;
+        --transition: all 0.3s ease;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    body {
+        font-family: 'Poppins', sans-serif;
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+        background-color: var(--light);
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Playfair Display', serif;
+        color: var(--primary);
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+    
+    a {
+        text-decoration: none;
+        color: inherit;
+        transition: var(--transition);
+    }
+    
+    ul {
+        list-style: none;
+    }
+    
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+    .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }.map-container {
+            height: 450px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: var(--secondary);
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 14px;
+    }
+    
+    .btn:hover {
+        background-color: var(--primary);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn-outline {
+        background-color: transparent;
+        border: 2px solid var(--secondary);
+        color: var(--secondary);
+    }
+    
+    .btn-outline:hover {
+        background-color: var(--secondary);
+        color: white;
+    }
+    
+    .section {
+        padding: 100px 0;
+    }
+    
+    .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+    
+    .section-title h2 {
+        font-size: 36px;
+        position: relative;
+        display: inline-block;
+        padding-bottom: 15px;
+    }
+    
+    .section-title h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background-color: var(--secondary);
+    }
+    
+    .text-center {
+        text-align: center;
+    }
+    
+    /* PRELOADER */
+    #preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--primary);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+    
+    .loader {
+        width: 50px;
+        height: 50px;
+        border: 5px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        border-top-color: var(--secondary);
+        animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    /* HEADER */
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px 0;
+        transition: var(--transition);
+        background-color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    header.sticky {
+        padding: 15px 0;
+        background-color: white;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .logo {
+        display: flex;
+        align-items: center;
+    }
+    
+    .logo img {
+        height: 50px;
+        transition: var(--transition);
+    }
+    
+    .logo-text {
+        font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+    }
+    
+    header.sticky .logo-text {
+        color: var(--primary);
+    }
+    
+    .nav-menu {
+        display: flex;
+        align-items: center;
+    }
+    
+    .nav-item {
+        margin: 0 15px;
+    }
+    
+    .nav-link {
+        color: var(--dark);
+        font-weight: 500;
+        position: relative;
+        padding: 5px 0;
+    }
+    
+    header.sticky .nav-link {
+        color: var(--dark);
+    }
+    
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--secondary);
+        transition: var(--transition);
+    }
+    
+    .nav-link:hover::after, .nav-link.active::after {
+        width: 100%;
+    }
+    
+    .nav-cta {
+        margin-left: 30px;
+    }
+    
+    .hamburger {
+        display: none;
+        cursor: pointer;
+    }
+    
+    .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        background-color: var(--dark);
+        transition: var(--transition);
+    }
+    
+    header.sticky .bar {
+        background-color: var(--dark);
+    }
+    
+    /* PAGE HEADER */
+    .page-header {
+            background: linear-gradient(rgba(26, 54, 93, 0.8), rgba(26, 54, 93, 0.8)), url('https://images.unsplash.com/photo-1589391886645-d51941baf7fb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-top: 80px;
+        }
+    
+    .page-header-content h1 {
+        font-size: 48px;
+        color: white;
+        margin-bottom: 20px;
+    }
+    
+    .breadcrumb {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 16px;
+    }
+    
+    .breadcrumb a {
+        color: var(--secondary);
+    }
+    
+    .breadcrumb span {
+        margin: 0 10px;
+    }
+    
+    /* SERVICES DETAIL SECTION */
+    .services-detail {
+        position: relative;
+    }
+    
+    .service-categories {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 50px;
+        gap: 15px;
+    }
+    
+    .category-btn {
+        padding: 12px 25px;
+        background-color: transparent;
+        border: 2px solid var(--secondary);
+        border-radius: 30px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 500;
+        color: var(--primary);
+    }
+    
+    .category-btn.active, .category-btn:hover {
+        background-color: var(--secondary);
+        color: white;
+    }
+    
+    .service-content {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 50px;
+        margin-bottom: 80px;
+    }
+    
+    .service-sidebar {
+        background-color: white;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        height: fit-content;
+        position: sticky;
+        top: 120px;
+    }
+    
+    .service-list {
+        margin-bottom: 30px;
+    }
+    
+    .service-list h3 {
+        font-size: 22px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f1f1f1;
+    }
+    
+    .service-list ul li {
+        margin-bottom: 12px;
+        padding-left: 20px;
+        position: relative;
+    }
+    
+    .service-list ul li:before {
+        content: '•';
+        color: var(--secondary);
+        font-size: 20px;
+        position: absolute;
+        left: 0;
+        top: -2px;
+    }
+    
+    .service-list ul li a {
+        display: block;
+        padding: 8px 0;
+        transition: var(--transition);
+        border-bottom: 1px solid #f9f9f9;
+    }
+    
+    .service-list ul li a:hover {
+        color: var(--secondary);
+        padding-left: 5px;
+    }
+    
+    .sidebar-cta {
+        text-align: center;
+        padding: 25px;
+        background-color: rgba(201, 171, 99, 0.1);
+        border-radius: 8px;
+    }
+    
+    .sidebar-cta h4 {
+        margin-bottom: 15px;
+        font-size: 20px;
+    }
+    
+    .sidebar-cta .btn {
+        width: 100%;
+        margin-top: 15px;
+    }
+    
+    .service-main {
+        background-color: white;
+        border-radius: 10px;
+        padding: 40px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+    
+    .service-intro {
+        margin-bottom: 40px;
+    }
+    
+    .service-intro h2 {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: var(--primary);
+    }
+    
+    .service-intro p {
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+    
+    .service-features {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+    
+    .feature-box {
+        background-color: rgba(201, 171, 99, 0.05);
+        padding: 25px;
+        border-radius: 8px;
+        border-left: 4px solid var(--secondary);
+    }
+    
+    .feature-box h4 {
+        font-size: 18px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .feature-box h4 i {
+        color: var(--secondary);
+        margin-right: 10px;
+        font-size: 20px;
+    }
+    
+    .service-process {
+        margin-bottom: 40px;
+    }
+    
+    .process-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+    }
+    
+    .process-step {
+        text-align: center;
+        padding: 30px 20px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: var(--transition);
+    }
+    
+    .process-step:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .step-number {
+        width: 50px;
+        height: 50px;
+        background-color: var(--secondary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0 auto 20px;
+    }
+    
+    .process-step h4 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+    
+    .faq-section {
+        margin-bottom: 40px;
+    }
+    
+    .accordion {
+        margin-top: 30px;
+    }
+    
+    .accordion-item {
+        background-color: white;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+    
+    .accordion-header {
+        padding: 20px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        transition: var(--transition);
+    }
+    
+    .accordion-header:hover {
+        color: var(--secondary);
+    }
+    
+    .accordion-content {
+        padding: 0 20px;
+        max-height: 0;
+        overflow: hidden;
+        transition: var(--transition);
+    }
+    
+    .accordion-item.active .accordion-content {
+        padding: 0 20px 20px;
+        max-height: 1000px;
+    }
+    
+    .accordion-item.active .accordion-icon {
+        transform: rotate(45deg);
+    }
+    
+    .accordion-icon {
+        font-size: 20px;
+        color: var(--secondary);
+        transition: var(--transition);
+    }
+    
+    .service-cta {
+        text-align: center;
+        padding: 50px;
+        background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(26, 54, 93, 0.9)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') no-repeat center center/cover;
+        border-radius: 10px;
+        color: white;
+    }
+    
+    .service-cta h2 {
+        color: white;
+        margin-bottom: 20px;
+    }
+    
+    .service-cta p {
+        margin-bottom: 30px;
+        font-size: 18px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    /* RELATED SERVICES */
+    .related-services {
+        background-color: #f9f9f9;
+        padding: 80px 0;
+    }
+    
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+    
+    .service-card {
+        background-color: white;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: var(--transition);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .service-icon {
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(201, 171, 99, 0.1);
+        font-size: 60px;
+        color: var(--secondary);
+    }
+    
+    .service-content {
+        padding: 30px;
+    }
+    
+    .service-content h3 {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+    
+    .service-content p {
+        margin-bottom: 20px;
+    }
+    
+    .service-link {
+        color: var(--secondary);
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+    }
+    
+    .service-link i {
+        margin-left: 5px;
+        transition: var(--transition);
+    }
+    
+    .service-link:hover i {
+        transform: translateX(5px);
+    }
+    
+    /* CTA SECTION */
+    .cta {
+        background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(26, 54, 93, 0.9)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') fixed no-repeat center center/cover;
+        color: white;
+        text-align: center;
+    }
+    
+    .cta-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .cta h2 {
+        color: white;
+        font-size: 36px;
+        margin-bottom: 20px;
+    }
+    
+    .cta p {
+        font-size: 18px;
+        margin-bottom: 40px;
+        opacity: 0.9;
+    }
+    
+    .cta-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+    
+    /* FOOTER */
+    footer {
+        background-color: var(--dark);
+        color: white;
+        padding-top: 80px;
+    }
+    
+    .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        margin-bottom: 60px;
+    }
+    
+    .footer-col h3 {
+        color: white;
+        font-size: 22px;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    
+    .footer-col h3::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 2px;
+        background-color: var(--secondary);
+    }
+    
+    .footer-about p {
+        margin-bottom: 20px;
+    }
+    
+    .footer-social {
+        display: flex;
+        gap: 15px;
+    }
+    
+    .footer-social a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+    }
+    
+    .footer-social a:hover {
+        background-color: var(--secondary);
+    }
+    
+    .footer-links li {
+        margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+        display: inline-flex;
+        align-items: center;
+        opacity: 0.8;
+    }
+    
+    .footer-links a:hover {
+        opacity: 1;
+        color: var(--secondary);
+        transform: translateX(5px);
+    }
+    
+    .footer-links i {
+        margin-right: 8px;
+        font-size: 14px;
+    }
+    
+    .footer-contact li {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 20px;
+    }
+    
+    .footer-contact i {
+        margin-right: 15px;
+        color: var(--secondary);
+        font-size: 20px;
+        margin-top: 3px;
+    }
+    
+    .footer-newsletter p {
+        margin-bottom: 20px;
+        opacity: 0.8;
+    }
+    
+    .newsletter-form {
+        display: flex;
+        margin-bottom: 15px;
+    }
+    
+    .newsletter-input {
+        flex: 1;
+        padding: 12px 15px;
+        border: none;
+        border-radius: 4px 0 0 4px;
+        font-family: inherit;
+    }
+    
+    .newsletter-btn {
+        padding: 0 15px;
+        background-color: var(--secondary);
+        color: white;
+        border: none;
+        border-radius: 0 4px 4px 0;
+        cursor: pointer;
+    }
+    
+    .footer-copyright {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 20px 0;
+        text-align: center;
+    }
+    
+    /* RESPONSIVE STYLES */
+    @media (max-width: 992px) {
+        .service-content {
+            grid-template-columns: 1fr;
+        }
+        
+        .service-sidebar {
+            position: relative;
+            top: 0;
+        }
+        
+        .service-features {
+            grid-template-columns: 1fr;
+        }
+        
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background-color: white;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            padding: 80px 30px 30px;
+            transition: var(--transition);
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-menu.active {
+            right: 0;
+        }
+        
+        .nav-item {
+            margin: 0 0 20px 0;
+        }
+        
+        .nav-link {
+            color: var(--dark);
+            font-size: 18px;
+        }
+        
+        .nav-cta {
+            margin: 20px 0 0 0;
+        }
+        
+        .hamburger {
+            display: block;
+            z-index: 1001;
+        }
+        
+        .hamburger.active .bar:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active .bar:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .page-header h1 {
+            font-size: 36px;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        .contact-container {
+                grid-template-columns: 1fr;
+            }
+        .section-title h2 {
+            font-size: 28px;
+        }
+        
+        .cta-buttons {
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .process-steps {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .page-header h1 {
+            font-size: 32px;
+        }
+        
+        .service-main {
+            padding: 25px;
+        }
+        
+        .service-cta {
+            padding: 30px 20px;
+        }
+        
+        .newsletter-form {
+            flex-direction: column;
+        }
+        
+        .newsletter-input {
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .newsletter-btn {
+            border-radius: 4px;
+            padding: 12px 15px;
+        }
+    }
+</style>
+<meta content="Demir &amp; Yılmaz Hukuk Bürosu - Ankara merkezli uzman avukat kadrosu ile Ceza Hukuku, Aile Hukuku, İş Hukuku, Gayrimenkul Hukuku, Ticaret Hukuku ve Miras Hukuku alanlarında profesyonel danışmanlık." name="description"/><meta content="Ankara Avukat, Hukuk Bürosu, Ceza Hukuku, Aile Hukuku, İş Hukuku, Gayrimenkul Hukuku, Ticaret Hukuku, Miras Hukuku" name="keywords"/><meta content="Demir &amp; Yılmaz Hukuk Bürosu" name="author"/></head>
+<body>
+<!-- Preloader -->
+<div id="preloader">
+<div class="loader"></div>
+</div>
+<!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <div class="logo-text">Yıldırım Hukuk Bürosu</div>
+                </a>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                    <li class="nav-item"><a href="hakkimizda.html" class="nav-link">Hakkımızda</a></li>
+                    <li class="nav-item"><a href="hizmetler.html" class="nav-link active">Hizmetler</a></li>
+                    <li class="nav-item"><a href="ekibimiz.html" class="nav-link">Ekibimiz</a></li>
+                    <li class="nav-item"><a href="iletisim.html" class="nav-link">İletişim</a></li>
+                    <li class="nav-item nav-cta"><a href="iletisim.html" class="btn">Ücretsiz Danışmanlık</a></li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+<div class="page-header-content">
+<h1>Hizmetlerimiz</h1>
+<div class="breadcrumb">
+<a href="index.html">Ana Sayfa</a>
+<span>/</span>
+<a href="hizmetler.html">Hizmetler</a>
+</div>
+</div>
+    </div>
+</section>
+<!-- Services Detail Section -->
+<section class="services-detail section">
+<div class="container">
+<div class="service-categories">
+<button class="category-btn active" data-category="all">Tüm Hizmetler</button>
+<button class="category-btn" data-category="ceza">Ceza Hukuku</button>
+<button class="category-btn" data-category="aile">Aile Hukuku</button>
+<button class="category-btn" data-category="is">İş Hukuku</button>
+<button class="category-btn" data-category="gayrimenkul">Gayrimenkul Hukuku</button>
+<button class="category-btn" data-category="ticaret">Ticaret Hukuku</button>
+<button class="category-btn" data-category="miras">Miras Hukuku</button>
+</div>
+<div class="service-content">
+<div class="service-sidebar">
+<div class="service-list">
+<h3>Hizmetlerimiz</h3>
+<ul>
+<li><a href="#ceza-hukuku">Ceza Hukuku</a></li>
+<li><a href="#aile-hukuku">Aile Hukuku</a></li>
+<li><a href="#is-hukuku">İş Hukuku</a></li>
+<li><a href="#gayrimenkul-hukuku">Gayrimenkul Hukuku</a></li>
+<li><a href="#ticaret-hukuku">Ticaret Hukuku</a></li>
+<li><a href="#miras-hukuku">Miras Hukuku</a></li>
+<li><a href="#sozlesmeler-hukuku">Sözleşmeler Hukuku</a></li>
+<li><a href="#idare-hukuku">İdare Hukuku</a></li>
+<li><a href="#ticari-tahkim">Ticari Tahkim</a></li>
+</ul>
+</div>
+<div class="sidebar-cta">
+<h4>Ücretsiz Danışmanlık</h4>
+<p>Hukuki sorununuzu çözmek için uzman ekibimizle yanınızdayız.</p>
+<a class="btn" href="iletisim.html">İletişime Geçin</a>
+</div>
+</div>
+<div class="service-main">
+<div class="service-intro">
+<h2>Kapsamlı Hukuki Hizmetler</h2>
+<p>Demir &amp; Yılmaz Hukuk Bürosu olarak, müvekkillerimize her türlü hukuki sorunlarında etkin ve çözüm odaklı danışmanlık hizmeti sunmaktayız. Uzman avukat kadromuz, modern hukuk anlayışı ve geleneksel değerleri birleştirerek, müvekkillerimizin haklarını en üst düzeyde korumak için çalışmaktadır.</p>
+<p>20 yılı aşkın tecrübemizle, ceza hukukundan aile hukukuna, iş hukukundan gayrimenkul hukukuna kadar geniş bir yelpazede hizmet vermekteyiz. Müvekkillerimizin ihtiyaçlarına özel çözümler üretmek ve onlara en iyi hizmeti sunmak temel prensibimizdir.</p>
+</div>
+<div class="service-features">
+<div class="feature-box">
+<h4><i class="fas fa-award"></i> Uzman Kadro</h4>
+<p>Alanında uzman, deneyimli avukat kadromuzla hizmet veriyoruz.</p>
+</div>
+<div class="feature-box">
+<h4><i class="fas fa-clock"></i> 7/24 Erişim</h4>
+<p>Acil durumlarda 7/24 bize ulaşabilirsiniz.</p>
+</div>
+<div class="feature-box">
+<h4><i class="fas fa-shield-alt"></i> Gizlilik</h4>
+<p>Müvekkil bilgilerinin gizliliği en önemli prensibimizdir.</p>
+</div>
+<div class="feature-box">
+<h4><i class="fas fa-hand-holding-usd"></i> Şeffaf Fiyatlandırma</h4>
+<p>Önceden belirlenmiş, şeffaf fiyatlandırma politikamız vardır.</p>
+</div>
+</div>
+<div class="service-process">
+<h3>Hizmet Sürecimiz</h3>
+<p>Hukuki süreçler karmaşık olabilir, ancak doğru adımlarla ilerlediğinizde çözüme ulaşmak çok daha kolaydır. İşte size sunduğumuz hizmet sürecimiz:</p>
+<div class="process-steps">
+<div class="process-step">
+<div class="step-number">1</div>
+<h4>İlk Görüşme</h4>
+<p>Ücretsiz ilk görüşmede hukuki durumunuzu değerlendiriyoruz.</p>
+</div>
+<div class="process-step">
+<div class="step-number">2</div>
+<h4>Strateji Belirleme</h4>
+<p>Durumunuza özel en uygun hukuki stratejiyi belirliyoruz.</p>
+</div>
+<div class="process-step">
+<div class="step-number">3</div>
+<h4>Süreç Yönetimi</h4>
+<p>Tüm hukuki süreci sizin için yönetiyoruz.</p>
+</div>
+<div class="process-step">
+<div class="step-number">4</div>
+<h4>Sonuçlandırma</h4>
+<p>Dosyanızı en iyi şekilde sonuçlandırıyoruz.</p>
+</div>
+</div>
+</div>
+<div class="faq-section">
+<h3>Sık Sorulan Sorular</h3>
+<p>Müvekkillerimizin hizmetlerimiz hakkında en çok sorduğu sorular ve cevapları:</p>
+<div class="accordion">
+<div class="accordion-item">
+<div class="accordion-header">
+<h3>Hangi hukuk alanlarında hizmet veriyorsunuz?</h3>
+<span class="accordion-icon">+</span>
+</div>
+<div class="accordion-content">
+<p>Ceza Hukuku, Aile Hukuku, İş Hukuku, Gayrimenkul Hukuku, Ticaret Hukuku, Miras Hukuku, Sözleşmeler Hukuku, İdare Hukuku ve Ticari Tahkim alanlarında hizmet vermekteyiz. Uzman avukat kadromuz, her alanda derinlemesine bilgi ve deneyime sahiptir.</p>
+</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-header">
+<h3>Ücretlendirme politikalarınız nasıl?</h3>
+<span class="accordion-icon">+</span>
+</div>
+<div class="accordion-content">
+<p>Ücretlendirme, davanın karmaşıklığı, ne kadar zaman alacağı ve gereken uzmanlık düzeyine göre belirlenmektedir. İlk görüşmede size şeffaf bir şekilde ücretlendirme bilgisi veriyoruz. Ayrıca, alternatif ödeme seçenekleri de sunmaktayız.</p>
+</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-header">
+<h3>Acil durumlarda ulaşabilir miyim?</h3>
+<span class="accordion-icon">+</span>
+</div>
+<div class="accordion-content">
+<p>Evet, acil durumlarda 7/24 bize ulaşabilirsiniz. Ofis saatleri dışında da acil durumlar için iletişim numaralarımızdan bize ulaşabilirsiniz.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="service-cta">
+<h2>Hukuki Sorununuz Mu Var?</h2>
+<p>Profesyonel ekibimizle hukuki sorunlarınızı çözmek için yanınızdayız. İlk görüşmemiz ücretsizdir.</p>
+<a class="btn" href="iletisim.html">Hemen İletişime Geçin</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="cta section">
+<div class="container">
+<div class="cta-content">
+<h2>Ücretsiz Ön Görüşme İçin Hemen Arayın</h2>
+<p>Hukuki sorunlarınızı çözmek için uzman ekibimizle yanınızdayız. İlk görüşmemiz ücretsizdir.</p>
+<div class="cta-buttons">
+<a class="btn" href="tel:+903121234567">Hemen Ara</a>
+<a class="btn btn-outline" href="iletisim.html">İletişime Geç</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col footer-about">
+                    <h3>Yıldırım Hukuk</h3>
+                    <p>7 yılı aşkın deneyimimizle, müvekkillerimize en kaliteli hukuki danışmanlık ve temsil hizmetlerini sunmaktan gurur duyuyoruz.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Hızlı Bağlantılar</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Ana Sayfa</a></li>
+                        <li><a href="hakkimizda.html"><i class="fas fa-chevron-right"></i> Hakkımızda</a></li>
+                        <li><a href="hizmetler.html"><i class="fas fa-chevron-right"></i> Hizmetlerimiz</a></li>
+                        <li><a href="ekibimiz.html"><i class="fas fa-chevron-right"></i> Ekibimiz</a></li>
+                        <li><a href="iletisim.html"><i class="fas fa-chevron-right"></i> İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Hizmetlerimiz</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Ceza Hukuku</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Aile Hukuku</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> İş Hukuku</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> İcra Hukuku</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Ticaret Hukuku</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Miras Hukuku</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col footer-contact">
+                    <h3>İletişim Bilgileri</h3>
+                    <ul>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <span>Mansuroğlu Mh. 1593/1 Sk. No:10/10 İnce Plaza</span>
+                                <span>Bayraklı/İzmir</span>
+                            </div>
+                        </li>
+                        
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <span>‪+90 (553) 238 45 40‬</span>
+                            </div>
+                        </li>
+                        
+                        <li>
+                            <i class="far fa-envelope"></i>
+                            <div>
+                                <span>ozge.turk.adlt@hotmail.com</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-copyright">
+            <div class="container">
+                <p>&copy; 2025 Yıldırım Hukuk Bürosu. Tüm Hakları Saklıdır. Buğra Sungur|Aslıhan Burcu Öztürk</p>
+            </div>
+        </div>
+    </footer>
+<!-- JavaScript Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+    // Preloader
+    $(window).on('load', function() {
+        $('#preloader').fadeOut('slow', function() {
+            $(this).remove();
+        });
+    });
+    
+    // Sticky Header
+    $(window).on('scroll', function() {
+        if ($(this).scrollTop() > 100) {
+            $('header').addClass('sticky');
+        } else {
+            $('header').removeClass('sticky');
+        }
+    });
+    
+    // Mobile Menu
+    $('.hamburger').on('click', function() {
+        $(this).toggleClass('active');
+        $('.nav-menu').toggleClass('active');
+        
+        if ($('.nav-menu').hasClass('active')) {
+            $('body').css('overflow', 'hidden');
+        } else {
+            $('body').css('overflow', 'auto');
+        }
+    });
+    
+    $('.nav-link').on('click', function() {
+        $('.hamburger').removeClass('active');
+        $('.nav-menu').removeClass('active');
+        $('body').css('overflow', 'auto');
+    });
+    
+    // Smooth Scrolling
+    $('a[href*="#"]').on('click', function(e) {
+        e.preventDefault();
+        
+        $('html, body').animate({
+            scrollTop: $($(this).attr('href')).offset().top - 80
+        }, 500);
+    });
+    
+    // Accordion
+    $('.accordion-header').on('click', function() {
+        $(this).parent().toggleClass('active');
+        $(this).parent().siblings().removeClass('active');
+    });
+    
+    // Service Categories Filter
+    $('.category-btn').on('click', function() {
+        $('.category-btn').removeClass('active');
+        $(this).addClass('active');
+        
+        var category = $(this).data('category');
+        
+        // Burada kategoriye göre filtreleme yapılabilir
+        // Şu an sadece görsel değişiklik yapılıyor
+    });
+    
+    // Animation on Scroll
+    $(window).on('scroll', function() {
+        $('.service-card, .process-step').each(function() {
+            var position = $(this).offset().top;
+            var scroll = $(window).scrollTop();
+            var windowHeight = $(window).height();
+            
+            if (scroll > position - windowHeight + 200) {
+                $(this).addClass('animate__animated animate__fadeInUp');
+            }
+        });
+    });
+</script>
+</body>
+</html>
